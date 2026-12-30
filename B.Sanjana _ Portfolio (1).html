@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B.Sanjana | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of B.Sanjana, a B.Tech CSE-AI student. Visitors can read about education, skills, projects and languages, use a contact form, and switch between light and dark mode.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Colors ---------- */
+:root{--bg:#f7f5ff;--card:#ffffff;--text:#1e1b33;--muted:#5f5b7a;--a:#6d4aff;--b:#d6337a;--line:#e4defb;color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d1c;--card:#1a1730;--text:#f1efff;--muted:#aaa6c8;--line:#2e2950;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0d1c;--card:#1a1730;--text:#f1efff;--muted:#aaa6c8;--line:#2e2950;color-scheme:dark}
+
+/* ---------- Basics ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--text);font-family:Poppins,system-ui,sans-serif;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+h1,h2{font-family:'Playfair Display',Georgia,serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+section{max-width:1000px;margin:auto;padding:70px 20px}
+h2{font-size:2rem;text-align:center;margin-bottom:32px}
+h2::after{content:"";display:block;width:60px;height:4px;margin:10px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--a),var(--b))}
+
+/* ---------- Navigation ---------- */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:10px}
+.logo{font-weight:600;color:var(--a);margin-right:auto}
+.links{display:flex;gap:20px}
+.links a:hover{color:var(--b)}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:1.1rem}
+.menu{display:none}
+
+/* ---------- Home ---------- */
+#home{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;animation:up .9s ease}
+.name{display:flex;align-items:center;gap:16px;margin:14px 0}
+.avatar{width:clamp(56px,14vw,90px);aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;flex-shrink:0;animation:float 3s ease-in-out infinite}
+.avatar svg{width:55%;fill:#fff}
+h1{font-size:clamp(2.2rem,9vw,4rem)}
+.tag{color:var(--muted);max-width:560px;margin-bottom:26px}
+
+/* ---------- Buttons and cards ---------- */
+.btn{display:inline-block;border:0;border-radius:40px;padding:12px 28px;font:600 1rem Poppins,sans-serif;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));cursor:pointer;transition:.3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(109,74,255,.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 14px 30px rgba(109,74,255,.18)}
+.card p,.muted{color:var(--muted)}
+.center{text-align:center}
+.timeline{border-left:3px solid var(--a);padding-left:24px;position:relative}
+.timeline::before{content:"";position:absolute;left:-10px;top:28px;width:17px;height:17px;border-radius:50%;background:var(--b)}
+
+/* ---------- Contact and footer ---------- */
+form{max-width:520px;margin:auto;display:grid;gap:14px}
+label{font-weight:600;display:grid;gap:4px}
+input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+.socials{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.socials button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:30px;padding:8px 18px;cursor:pointer;font:inherit}
+.socials a{border:1px solid var(--line);border-radius:30px;padding:8px 18px}
+footer{text-align:center;padding:30px 20px;background:linear-gradient(90deg,#4b2fd1,#a3245d);color:#fff}
+
+/* ---------- Animations ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* ---------- Mobile ---------- */
+@media (max-width:700px){
+  .menu{display:block}
+  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:14px;background:var(--card);padding:20px;border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect } = React;
+
+/* ========== EDIT YOUR DETAILS HERE ========== */
+const EMAIL = "";   // example: "yourname@example.com"
+
+const SOCIALS = [   // paste your profile links in url
+  { name: "LinkedIn", url: "" },
+  { name: "GitHub", url: "" },
+  { name: "Instagram", url: "" },
+];
+
+const PROJECTS = [  // copy one { } block to add a project
+  { title: "AI Interview Preparation System", text: "Mini project. [Add a short description]", url: "" },
+  { title: "[Personal Project Title]", text: "[What it does and the tools you used]", url: "" },
+];
+/* ============================================ */
+
+const PAGES = ["home", "about", "education", "skills", "projects", "languages", "contact"];
+const cap = (word) => word[0].toUpperCase() + word.slice(1);
+const goTo = (e, id) => {
+  e.preventDefault();
+  document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+};
+
+function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [dark, setDark] = useState(window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+  const toggleTheme = () => {
+    document.documentElement.dataset.theme = dark ? "light" : "dark";
+    setDark(!dark);
+  };
+
+  return (
+    <nav>
+      <a className="logo" href="#home" onClick={(e) => goTo(e, "home")}>B.Sanjana</a>
+      <div className={open ? "links open" : "links"}>
+        {PAGES.map((p) => (
+          <a key={p} href={"#" + p} onClick={(e) => { setOpen(false); goTo(e, p); }}>{cap(p)}</a>
+        ))}
+      </div>
+      <button className="icon-btn" onClick={toggleTheme} aria-label="Toggle light or dark mode">{dark ? "☀️" : "🌙"}</button>
+      <button className="icon-btn menu" onClick={() => setOpen(!open)} aria-label="Menu">{open ? "✕" : "☰"}</button>
+    </nav>
+  );
+}
+
+function Section({ id, title, children }) {
+  return (
+    <section id={id} className="reveal">
+      <h2>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState("");
+  const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const send = (e) => {
+    e.preventDefault();
+    if (!EMAIL) {
+      setStatus("The message was not sent: an email address has not been added to this site yet.");
+      return;
+    }
+    const subject = encodeURIComponent("Portfolio message from " + form.name);
+    const body = encodeURIComponent(form.message + "\n\nReply to: " + form.email);
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    setStatus("Please press Send in your email app to deliver the message.");
+  };
+
+  return (
+    <Section id="contact" title="Contact Me">
+      <form onSubmit={send}>
+        <label>Name<input name="name" value={form.name} onChange={update} required /></label>
+        <label>Email<input type="email" name="email" value={form.email} onChange={update} required /></label>
+        <label>Message<textarea name="message" rows="5" value={form.message} onChange={update} required /></label>
+        <button className="btn" type="submit">Send Message</button>
+        <p className="muted center" role="status">{status}</p>
+      </form>
+      <Socials />
+    </Section>
+  );
+}
+
+function Socials() {
+  const [note, setNote] = useState("");
+  return (
+    <div>
+      <div className="socials">
+        {SOCIALS.map((s) => s.url
+          ? <a key={s.name} href={s.url} target="_blank" rel="noreferrer">{s.name}</a>
+          : <button key={s.name} onClick={() => setNote(s.name + " link coming soon.")}>{s.name}</button>
+        )}
+      </div>
+      <p className="muted center">{note}</p>
+    </div>
+  );
+}
+
+function Project({ title, text, url }) {
+  const [note, setNote] = useState(false);
+  return (
+    <div className="card">
+      <h3>{title}</h3>
+      <p>{text}</p><br />
+      {url
+        ? <a className="btn" href={url} target="_blank" rel="noreferrer">View Project</a>
+        : <button className="btn" onClick={() => setNote(true)}>View Project</button>}
+      {note && <p>Link coming soon.</p>}
+    </div>
+  );
+}
+
+function App() {
+  // fade sections in while scrolling
+  useEffect(() => {
+    const watcher = new IntersectionObserver((items) => {
+      items.forEach((i) => i.isIntersecting && i.target.classList.add("show"));
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach((el) => watcher.observe(el));
+    return () => watcher.disconnect();
+  }, []);
+
+  return (
+    <React.Fragment>
+      <Navbar />
+      <section id="home">
+        <p className="muted">Welcome to My Portfolio</p>
+        <div className="name">
+          <div className="avatar" aria-label="Profile icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5" /><path d="M3 22c0-5 4-7.5 9-7.5s9 2.500 9 7.500z" /></svg>
+          </div>
+          <h1>B.Sanjana</h1>
+        </div>
+        <p className="tag">B.Tech 2nd Year CSE-AI student, curious about technology and eager to learn by building.</p>
+        <a className="btn" href="#about" onClick={(e) => goTo(e, "about")}>Explore My Profile</a>
+      </section>
+
+      <Section id="about" title="About Me">
+        <div className="card center">
+          <p>I am a B.Tech student in Computer Science and Artificial Intelligence (CSE-AI). I enjoy exploring technology and solving problems through programming. I am keen to keep learning new skills and to apply them in real projects.</p>
+        </div>
+      </Section>
+
+      <Section id="education" title="Education">
+        <div className="timeline">
+          <div className="card">
+            <h3>B.Tech, Computer Science and Artificial Intelligence</h3>
+            <p>Narayana Engineering College, Nellore</p>
+            <p>Current year: 2nd Year</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="skills" title="Skills">
+        <div className="grid center">
+          {["C Programming", "Python", "HTML"].map((s) => <div className="card" key={s}><h3>{s}</h3></div>)}
+        </div>
+      </Section>
+
+      <Section id="projects" title="Projects">
+        <div className="grid">{PROJECTS.map((p) => <Project key={p.title} {...p} />)}</div>
+      </Section>
+
+      <Section id="languages" title="Languages">
+        <div className="grid center">
+          {["Telugu", "English"].map((l) => <div className="card" key={l}><h3>{l}</h3></div>)}
+        </div>
+      </Section>
+
+      <Contact />
+      <footer>© {new Date().getFullYear()} B.Sanjana · Learning, building, growing.</footer>
+    </React.Fragment>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
